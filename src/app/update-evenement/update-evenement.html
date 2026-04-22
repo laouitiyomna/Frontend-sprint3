@@ -1,30 +1,82 @@
 <div class="container">
-    <div>
-        <h2>Modifier un Produit :</h2>
+  <div><h2>Modifier un Événement :</h2></div>
+
+  <form #updateForm="ngForm">
+
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID Événement</label>
+      <input readonly type="text" [(ngModel)]="currentEvenement.idEvenement"
+             name="idEvenement" class="form-control">
     </div>
-    <form>
-        <div hidden class="col-sm-2 col-md-2 col-lg-2"> <label>ID Produit</label> <input type="text"
-                [(ngModel)]="currentEvenement.idEvenement" name="idEvenement" class="form-control"> </div>
 
-        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Nom Produit</label> <input type="text"
-                [(ngModel)]="currentEvenement.nomEvenement" name="nomEvenement" class="form-control"> </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Événement</label>
+      <input type="text" [(ngModel)]="currentEvenement.nomEvenement" name="nomEvenement"
+             class="form-control" required minlength="3" #nomModifCtrl="ngModel">
+      <div class="text-danger" *ngIf="nomModifCtrl.invalid && nomModifCtrl.touched">
+        Le nom doit comporter au moins 3 caractères.
+      </div>
+    </div>
 
-        <div class="col-sm-2 col-md-2 col-lg-2"> <label>Prix Produit</label> <input type="string"
-                [(ngModel)]="currentEvenement.lieu" name="lieu" class="form-control"> </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Lieu</label>
+      <input type="text" [(ngModel)]="currentEvenement.lieu" name="lieu"
+             class="form-control" required #lieuModifCtrl="ngModel">
+      <div class="text-danger" *ngIf="lieuModifCtrl.invalid && lieuModifCtrl.touched">
+        Le lieu est obligatoire.
+      </div>
+    </div>
 
-        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Date Evenement</label> <input type="date"
-                [ngModel]="currentEvenement.dateEvenement | date: 'yyyy-MM-dd'"
-                (ngModelChange)=" currentEvenement.dateEvenement= $event" name="dateEvenement" class="form-control">
-        </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date Événement</label>
+      <input type="date"
+             [ngModel]="currentEvenement.dateEvenement | date:'yyyy-MM-dd'"
+             (ngModelChange)="currentEvenement.dateEvenement = $event"
+             name="dateEvenement" class="form-control" required #dateModifCtrl="ngModel">
+      <div class="text-danger" *ngIf="dateModifCtrl.invalid && dateModifCtrl.touched">
+        La date est obligatoire.
+      </div>
+    </div>
 
-        <div class="col-sm-2 col-md-2 col-lg-2"> <label>Organisateur</label> <input type="text"
-                [(ngModel)]="currentEvenement.organisateur" name="organisateur" class="form-control"> </div>
-<div class="col-sm-2 col-md-2 col-lg-2"> <label>Genre</label>
-        <select class="form-control form-control-lg" id="idGenre" name="idGenre" [(ngModel)]="updatedGenreId"> @for(cat of
-            genres; track cat.idGenre) { <option [value]="cat.idGenre"> {{cat.nomGenre}} </option> } </select></div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Organisateur</label>
+      <input type="text" [(ngModel)]="currentEvenement.organisateur" name="organisateur"
+             class="form-control" required #orgModifCtrl="ngModel">
+      <div class="text-danger" *ngIf="orgModifCtrl.invalid && orgModifCtrl.touched">
+        L'organisateur est obligatoire.
+      </div>
+    </div>
 
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Email</label>
+      <input type="email"
+             [ngModel]="currentEvenement.email"
+             (ngModelChange)="currentEvenement.email = $event"
+             name="email" class="form-control" required
+             pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+             #emailModifCtrl="ngModel">
+      <div class="text-danger" *ngIf="emailModifCtrl.invalid && emailModifCtrl.touched">
+        Email non valide.
+      </div>
+    </div>
 
-        <div class="mt-2"> <button type="submit" (click)="updateEvenement()" class="btn btn-success">Modifer</button>
-        </div>
-    </form>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Genre</label>
+      <select class="form-control form-control-lg" [(ngModel)]="updatedGenreId" name="idGenre"
+              required #genModifCtrl="ngModel">
+        <option value="">-- Choisir un genre --</option>
+        <option *ngFor="let gen of genres" [value]="gen.idGenre">{{ gen.nomGenre }}</option>
+      </select>
+      <div class="text-danger" *ngIf="genModifCtrl.invalid && genModifCtrl.touched">
+        Veuillez choisir un genre.
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <button type="button" class="btn btn-success" (click)="updateEvenement()" [disabled]="updateForm.invalid">
+        Modifier
+      </button>
+    </div>
+
+  </form>
 </div>

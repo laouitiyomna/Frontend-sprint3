@@ -1,27 +1,72 @@
 <div class="container">
-    <div>
-        <h2>Ajouter un Produit :</h2>
+  <div><h2>Ajouter un Événement :</h2></div>
+
+  <form #addForm="ngForm">
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Événement</label>
+      <input type="text" [(ngModel)]="newEvenement.nomEvenement" name="nomEvenement"
+             class="form-control" required minlength="3" #nomCtrl="ngModel">
+      <div class="text-danger" *ngIf="nomCtrl.invalid && nomCtrl.touched">
+        Le nom doit comporter au moins 3 caractères.
+      </div>
     </div>
-    <form>
-        <div class="col-sm-2 col-md-2 col-lg-2"> <label>ID Evenement</label> <input type="text"
-                [(ngModel)]="newEvenement.idEvenement" name="idProduit" class="form-control"> </div>
 
-        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Nom Evenement</label> <input type="text"
-                [(ngModel)]="newEvenement.nomEvenement" name="nomEvenement" class="form-control"></div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Lieu</label>
+      <input type="text" [(ngModel)]="newEvenement.lieu" name="lieu"
+             class="form-control" required #lieuCtrl="ngModel">
+      <div class="text-danger" *ngIf="lieuCtrl.invalid && lieuCtrl.touched">
+        Le lieu est obligatoire.
+      </div>
+    </div>
 
-        <div class="col-sm-2 col-md-2 col-lg-2"> <label>Lieu</label> <input type="string"
-                [(ngModel)]="newEvenement.lieu" name="lieu" class="form-control"> </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date Événement</label>
+      <input type="date" [(ngModel)]="newEvenement.dateEvenement" name="dateEvenement"
+             class="form-control" required #dateCtrl="ngModel">
+      <div class="text-danger" *ngIf="dateCtrl.invalid && dateCtrl.touched">
+        La date est obligatoire.
+      </div>
+    </div>
 
-        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Date création</label> <input type="date"
-                [(ngModel)]="newEvenement.dateEvenement" name="dateEvenement" class="form-control"> </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Organisateur</label>
+      <input type="text" [(ngModel)]="newEvenement.organisateur" name="organisateur"
+             class="form-control" required #orgCtrl="ngModel">
+      <div class="text-danger" *ngIf="orgCtrl.invalid && orgCtrl.touched">
+        L'organisateur est obligatoire.
+      </div>
+    </div>
 
-        <div class="col-sm-2 col-md-2 col-lg-2"> <label>Organisateur</label> <input type="text"
-                [(ngModel)]="newEvenement.organisateur" name="organisateur" class="form-control"> </div>
-        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Genre</label> <select class="form-control form-control-lg"
-                id="idCat" name="idCat" [(ngModel)]="newidGenre"> @for(cat of genres; track cat.idGenre){ <option
-                    [value]="cat.idGenre"> {{cat.nomGenre}} </option> } </select> </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="newEvenement.email" name="email"
+             class="form-control" required
+             pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+             #emailCtrl="ngModel">
+      <div class="text-danger" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+        Email non valide.
+      </div>
+    </div>
 
-        <div class="mt-2"> <button type="submit" (click)="addEvenement()" class="btn btn-success">Ajouter</button>
-        </div>
-    </form>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Genre</label>
+      <select class="form-control form-control-lg" [(ngModel)]="newIdGenre" name="idGenre"
+              required #genCtrl="ngModel">
+        <option value="">-- Choisir un genre --</option>
+        <option *ngFor="let gen of genres" [value]="gen.idGenre">{{ gen.nomGenre }}</option>
+      </select>
+      <div class="text-danger" *ngIf="genCtrl.invalid && genCtrl.touched">
+        Veuillez choisir un genre.
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <button type="button" class="btn btn-success" (click)="addEvenement()" [disabled]="addForm.invalid">
+        Ajouter
+      </button>
+    </div>
+
+  </form>
 </div>

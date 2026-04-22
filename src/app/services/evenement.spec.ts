@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
+import { Evenement } from '../model/evenement.model';
 
-import { Evenement } from './evenement';
+
 
 describe('Evenement', () => {
   let service: Evenement;

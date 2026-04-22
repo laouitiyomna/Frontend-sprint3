@@ -1,0 +1,64 @@
+<h1 class="text-center mt-3">Recherche des Événements par Nom</h1>
+
+<div class="container">
+
+  <form class="form-inline mt-4">
+    <div class="form-group mx-sm-3 mb-3">
+      <label for="searchTerm" class="form-label">Nom Événement (en tapant) :</label>
+      <input id="searchTerm" type="text" class="form-control" placeholder="Tapez un nom..."
+             [(ngModel)]="searchTerm" name="searchTerm" (keyup)="onKeyUp(searchTerm)" />
+    </div>
+  </form>
+
+  <form class="form-inline">
+    <div class="form-group mx-sm-3 mb-2 mt-2">
+      <label for="nomEvenement" class="form-label">Nom Événement :</label>
+      <input id="nomEvenement" type="text" class="form-control"
+             [(ngModel)]="nomEvenement" name="nomEvenement" placeholder="Saisir le nom exact" />
+      <button type="button" (click)="rechercherEvenements()" class="btn btn-primary mb-2 ms-2 mt-2">
+        Rechercher
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="evenements.length > 0; else aucunResultat" class="card shadow mt-3 mb-4">
+    <div class="card-body">
+      <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Lieu</th>
+            <th>Date</th>
+            <th>Organisateur</th>
+            <th>Genre</th>
+            <th>Email</th>
+            <th *ngIf="authService.isAdmin()">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let evt of evenements">
+            <td>{{ evt.idEvenement }}</td>
+            <td>{{ evt.nomEvenement }}</td>
+            <td>{{ evt.lieu }}</td>
+            <td>{{ evt.dateEvenement | date:'dd/MM/yyyy' }}</td>
+            <td>{{ evt.organisateur }}</td>
+            <td>{{ evt.genre?.nomGenre || 'PAS DE GENRE' }}</td>
+            <td>{{ evt.email }}</td>
+            <td *ngIf="authService.isAdmin()">
+              <button class="btn btn-success btn-sm me-2" (click)="modifierEvenement(evt)">Modifier</button>
+              <button class="btn btn-danger btn-sm" (click)="supprimerEvenement(evt)">Supprimer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <ng-template #aucunResultat>
+    <p *ngIf="searchTerm || nomEvenement" class="mt-3 text-muted">
+      Aucun événement trouvé pour ce nom.
+    </p>
+  </ng-template>
+
+</div>

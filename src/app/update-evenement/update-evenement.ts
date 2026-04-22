@@ -1,40 +1,45 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Evenement } from '../model/evenement.model';
-import { EvenementService } from '../services/evenement';
 import { Genre } from '../model/genre.model';
+import { EvenementService } from '../services/evenement';
 
 @Component({
   selector: 'app-update-evenement',
   standalone: true,
   imports: [FormsModule, CommonModule],
-  templateUrl:"./update-evenement.html",
-  styles: ``
+  templateUrl: './update-evenement.html'
 })
-
-export class UpdateEvenementComponent implements OnInit {
-
- genres! : Genre[];
- updatedGenreId! : number;
-
-updateEvenement() {
-//console.log(this.currentProduit); 
-this.evenementService.updateEvenement(this.currentEvenement);
-this.router.navigate(['evenements']);
-this.currentEvenement.Genre=this.evenementService.consulterGenre(this.updatedGenreId);
-}
+export class UpdateEvenement implements OnInit {
   currentEvenement = new Evenement();
-  constructor(private activatedRoute: ActivatedRoute,
-    private router :Router,
-    private evenementService: EvenementService) { }
-  ngOnInit() { // console.log(this.route.snapshot.params.id); 
-    this.currentEvenement = this.evenementService.consulterEvenement(this.activatedRoute.snapshot.params['id']);
-    console.log(this.currentEvenement);
-    this.genres = this.evenementService.listeGenres();
-    this.updatedGenreId=this.currentEvenement.Genre.idGenre;
+  genres!: Genre[];
+  updatedGenreId!: number;
+
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private router: Router,
+    private evenementService: EvenementService
+  ) {}
+
+  ngOnInit(): void {
+    this.evenementService.listeGenres().subscribe(gens => {
+      this.genres = gens;
+    });
+
+    this.evenementService.consulterEvenement(
+      this.activatedRoute.snapshot.params['id']
+    ).subscribe(evt => {
+      this.currentEvenement = evt;
+      this.updatedGenreId = this.currentEvenement.genre?.idGenre!;
+    });
+  }
+
+  updateEvenement() {
+    this.currentEvenement.genre = this.genres.find(gen => gen.idGenre == this.updatedGenreId)!;
+    this.evenementService.updateEvenement(this.currentEvenement).subscribe(() => {
+      this.router.navigate(['evenements']);
+    });
   }
 }
-
-

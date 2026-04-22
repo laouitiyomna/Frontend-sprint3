@@ -1,80 +1,71 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+import { Auth } from './auth';
 import { Evenement } from '../model/evenement.model';
 import { Genre } from '../model/genre.model';
+import { GenreWrapper } from '../model/genreWrapped.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class EvenementService {
-  evenements: Evenement[] = [];
-  evenement!: Evenement;
 
-genres: Genre[] = [];
+  apiURL = 'http://localhost:8083/evenements/api';
+  apiURLGenre = 'http://localhost:8083/evenements/genres';
 
-  constructor() {
-    this.genres = [ {idGenre : 1, nomGenre : "Culturel"}, 
-      {idGenre : 2, nomGenre : "Académique"},
-      {idGenre : 3, nomGenre : "Sportif"}];
+  constructor(private http: HttpClient, private authService: Auth) {}
 
-    
-  this.evenements = [
-    {
-      idEvenement: 1,
-      nomEvenement: "Festival International de Musique",
-      lieu: "Hammamet",
-      dateEvenement: new Date("2025-07-12"),
-      organisateur: "Ministère de la Culture",
-      Genre: { idGenre: 1, nomGenre: "Culturel" }
-    },
-    {
-      idEvenement: 2,
-      nomEvenement: "Conférence sur l’Intelligence Artificielle",
-      lieu: "Tunis",
-      dateEvenement: new Date("2025-03-25"),
-      organisateur: "Université de Tunis El Manar",
-      Genre: { idGenre: 2, nomGenre: "Technologique" }
-    },
-    {
-      idEvenement: 3,
-      nomEvenement: "Tournoi National de Basketball",
-      lieu: "Sfax",
-      dateEvenement: new Date("2025-10-05"),
-      organisateur: "Fédération Tunisienne de Basketball",
-      Genre: { idGenre: 3, nomGenre: "Sportif" }
-    }
-  ];
+  getAuthHeaders(): HttpHeaders {
+    let jwt = this.authService.getToken();
+    return new HttpHeaders({ 'Authorization': 'Bearer ' + jwt });
+  }
+
+  listeEvenements(): Observable<Evenement[]> {
+    return this.http.get<Evenement[]>(this.apiURL + "/all");
+  }
+
+  ajouterEvenement(evt: Evenement): Observable<Evenement> {
+    return this.http.post<Evenement>(`${this.apiURL}/addeve`, evt,
+      { headers: this.getAuthHeaders() });
+  }
+
+  consulterEvenement(id: number): Observable<Evenement> {
+    return this.http.get<Evenement>(`${this.apiURL}/getbyid/${id}`,
+      { headers: this.getAuthHeaders() });
+  }
+
+  updateEvenement(evt: Evenement): Observable<Evenement> {
+    return this.http.put<Evenement>(`${this.apiURL}/updateeve`, evt,
+      { headers: this.getAuthHeaders() });
+  }
+
+  supprimerEvenement(id: number) {
+    return this.http.delete(`${this.apiURL}/deleve/${id}`,
+      { headers: this.getAuthHeaders() });
+  }
+
+  listeGenres(): Observable<Genre[]> {
+  return this.http.get<Genre[]>(this.apiURLGenre,
+    { headers: this.getAuthHeaders() });
 }
 
-
-  supprimerProduit(event: Evenement) { //supprimer le produit prod du tableau produits 
-    const index = this.evenements.indexOf(event, 0); if (index > -1) { this.evenements.splice(index, 1); }
-    //ou Bien /* this.produits.forEach((cur, index) => 
-    // { if(prod.idProduit === cur.idProduit) { this.produits.splice(index, 1); } }); */ 
+  ajouterGenre(gen: Partial<Genre>): Observable<Genre> {
+    return this.http.post<Genre>(this.apiURLGenre, gen,
+      { headers: this.getAuthHeaders() });
   }
 
-
-  listeEvenements(): Evenement[] { return this.evenements; }
-
-
-  ajouterEvenement(prod: Evenement) { this.evenements.push(prod); }
-
-
-  consulterEvenement(id: number): Evenement { this.evenement = this.evenements.find(p => p.idEvenement == id)!; return this.evenement; }
-
-  updateEvenement(event: Evenement) {
-    
-    const index = this.evenements.indexOf(event, 0);
-    if (index > -1) {
-      this.evenements.splice(index, 1); //supprimer l'ancien éléments
-      this.evenements.splice(index, 0, event); // insérer le nouvel élément
-    }
+  updateGenre(gen: Genre): Observable<Genre> {
+    return this.http.put<Genre>(`${this.apiURLGenre}/${gen.idGenre}`, gen,
+      { headers: this.getAuthHeaders() });
   }
 
+  rechercherParNom(nom: string): Observable<Evenement[]> {
+    return this.http.get<Evenement[]>(`${this.apiURL}/eveByName/${nom}`,
+      { headers: this.getAuthHeaders() });
+  }
 
-  listeGenres(): Genre[]
-   { return this.genres; }
-
-
-  consulterGenre(id:number): Genre{ return this.genres.find(cat => cat.idGenre == id)!; }
-
+  rechercherParGenre(idGenre: number): Observable<Evenement[]> {
+    return this.http.get<Evenement[]>(`${this.apiURL}/evegen/${idGenre}`,
+      { headers: this.getAuthHeaders() });
+  }
 }

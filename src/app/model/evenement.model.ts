@@ -5,6 +5,7 @@ export class Evenement {
   nomEvenement!: string;
   lieu!: string;
   dateEvenement!: Date;
-  organisateur!:string;
-  Genre!: Genre;
+  organisateur!: string;
+  genre?: Genre;
+  email!: string;
 }

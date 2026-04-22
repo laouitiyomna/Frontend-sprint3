@@ -1,0 +1,56 @@
+<h1 style="text-align: center;">Recherche d'événements par genre</h1>
+
+<div class="container">
+
+  <div class="form-group mt-3 mb-3">
+    <label>Sélectionnez un genre :</label>
+    <select id="idGenre" name="idGenre" class="form-control" [(ngModel)]="idGenre" (change)="onChange()">
+      <option value="">-- Choisissez un genre --</option>
+      @for (g of genres; track g.idGenre) {
+        <option [value]="g.idGenre">{{ g.nomGenre }}</option>
+      }
+    </select>
+  </div>
+
+  <div *ngIf="idGenre && evenements.length > 0; else aucunResultat">
+    <table class="table table-bordered table-striped mt-3">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Lieu</th>
+          <th>Date</th>
+          <th>Organisateur</th>
+          <th>Genre</th>
+          <th>Email</th>
+          @if(authService.isAdmin()) {
+          <th>Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of evenements; track e.idEvenement) {
+        <tr>
+          <td>{{ e.idEvenement }}</td>
+          <td>{{ e.nomEvenement }}</td>
+          <td>{{ e.lieu }}</td>
+          <td>{{ e.dateEvenement | date:'yyyy-MM-dd' }}</td>
+          <td>{{ e.organisateur }}</td>
+          <td>{{ e.genre?.nomGenre || 'PAS DE GENRE' }}</td>
+          <td>{{ e.email }}</td>
+          @if(authService.isAdmin()) {
+          <td>
+            <button class="btn btn-success btn-sm me-2" (click)="modifierEvenement(e)">Modifier</button>
+            <button class="btn btn-danger btn-sm" (click)="supprimerEvenement(e)">Supprimer</button>
+          </td>
+          }
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #aucunResultat>
+    <p *ngIf="idGenre">Aucun événement trouvé pour ce genre.</p>
+  </ng-template>
+</div>

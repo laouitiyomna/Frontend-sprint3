@@ -1,32 +1,38 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Evenement } from '../model/evenement.model';
-import { EvenementService } from '../services/evenement';
+
 import { RouterLink } from '@angular/router';
+import { Auth } from '../services/auth';
+import { EvenementService } from '../services/evenement';
+import { Evenement } from '../model/evenement.model';
 
 @Component({
   selector: 'app-evenements',
-  imports: [CommonModule,RouterLink],
-  templateUrl:'./evenements.html',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './evenements.html',
   styleUrls: ['./evenement.css']
-  
 })
-export class EvenementsComponent implements OnInit { 
-  evenements : Evenement []=[]; 
+export class Evenements implements OnInit {
+  evenements!: Evenement[];
 
+  constructor(private evenementService: EvenementService, public authService: Auth) {}
 
-  constructor(private evenementService: EvenementService )
-   { this.evenements = evenementService.listeEvenements(); }
+  ngOnInit() {
+    this.chargerEvenements();
+  }
 
-  supprimerEvenement(event: Evenement) { 
-    //console.log(p);
-    let conf = confirm("Etes-vous sûr ?");
-     if (conf)
-   this.evenementService.supprimerProduit(event); }
+  chargerEvenements() {
+    this.evenementService.listeEvenements().subscribe((evts: Evenement[]) => {
+      this.evenements = evts;
+    });
+  }
 
-
-  ngOnInit(): void {
-
+  supprimerEvenement(evt: Evenement) {
+    if (confirm("Etes-vous sûr ?")) {
+      this.evenementService.supprimerEvenement(evt.idEvenement).subscribe(() => {
+        this.chargerEvenements();
+      });
+    }
   }
 }
