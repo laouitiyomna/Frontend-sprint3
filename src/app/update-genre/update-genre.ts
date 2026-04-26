@@ -21,20 +21,24 @@ export class UpdateGenre implements OnInit {
   ngOnInit(): void {}
 
   saveGenre() {
-    if (this.ajout) {
-      const newGenre: Partial<Genre> = { nomGenre: this.genre.nomGenre };
-      this.evenementService.ajouterGenre(newGenre).subscribe(
-        gen => {
-          this.genreUpdated.emit(gen);
-          this.genre.nomGenre = '';
-        },
-        err => console.error('Erreur ajout genre', err)
-      );
-    } else {
-      this.evenementService.updateGenre(this.genre).subscribe(
-        gen => this.genreUpdated.emit(gen),
-        err => console.error('Erreur mise à jour genre', err)
-      );
-    }
+  if (this.ajout) {
+    const newGenre: Partial<Genre> = { 
+      nomGenre: this.genre.nomGenre,
+      descriptionGenre: this.genre.descriptionGenre  
+    };
+    this.evenementService.ajouterGenre(newGenre).subscribe(
+      gen => {
+        this.genreUpdated.emit(gen);
+        this.genre.nomGenre = '';
+        this.genre.descriptionGenre = '';  
+      },
+      err => console.error('Erreur ajout genre', err)
+    );
+  } else {
+    this.evenementService.updateGenre(this.genre).subscribe(
+      gen => this.genreUpdated.emit(gen),
+      err => console.error('Erreur mise à jour genre', err)
+    );
   }
+}
 }

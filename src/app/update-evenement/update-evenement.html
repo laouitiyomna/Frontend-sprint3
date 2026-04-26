@@ -72,8 +72,47 @@
       </div>
     </div>
 
+    <!-- Input file pour choisir une image -->
+    <div class="col-sm-4 col-md-4 col-lg-4 mt-2">
+      <label class="mb-2">Image :</label>
+      <input type="file" (change)="onImageUpload($event)" class="form-control">
+    </div>
+
+    <!-- Bouton Ajouter Image -->
     <div class="mt-2">
-      <button type="button" class="btn btn-success" (click)="updateEvenement()" [disabled]="updateForm.invalid">
+      <button type="button" (click)="onAddImageEvenement()" class="btn btn-success">
+        Ajouter Image
+      </button>
+    </div>
+
+    <!-- Table des images de l'événement -->
+    <div class="card shadow mb-4 mt-3">
+      <div class="card-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Images</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let img of currentEvenement.images">
+              <td>
+                <img src="{{'data:' + img.type + ';base64,' + img.image}}"
+                     style="height:50px; width:100px">
+              </td>
+              <td>
+                <a class="btn btn-danger" (click)="supprimerImage(img)">Supprimer</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="button" class="btn btn-success" (click)="updateEvenement()"
+              [disabled]="updateForm.invalid">
         Modifier
       </button>
     </div>

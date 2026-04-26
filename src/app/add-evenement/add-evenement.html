@@ -16,27 +16,21 @@
       <label>Lieu</label>
       <input type="text" [(ngModel)]="newEvenement.lieu" name="lieu"
              class="form-control" required #lieuCtrl="ngModel">
-      <div class="text-danger" *ngIf="lieuCtrl.invalid && lieuCtrl.touched">
-        Le lieu est obligatoire.
-      </div>
+      <div class="text-danger" *ngIf="lieuCtrl.invalid && lieuCtrl.touched">Le lieu est obligatoire.</div>
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
       <label>Date Événement</label>
       <input type="date" [(ngModel)]="newEvenement.dateEvenement" name="dateEvenement"
              class="form-control" required #dateCtrl="ngModel">
-      <div class="text-danger" *ngIf="dateCtrl.invalid && dateCtrl.touched">
-        La date est obligatoire.
-      </div>
+      <div class="text-danger" *ngIf="dateCtrl.invalid && dateCtrl.touched">La date est obligatoire.</div>
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
       <label>Organisateur</label>
       <input type="text" [(ngModel)]="newEvenement.organisateur" name="organisateur"
              class="form-control" required #orgCtrl="ngModel">
-      <div class="text-danger" *ngIf="orgCtrl.invalid && orgCtrl.touched">
-        L'organisateur est obligatoire.
-      </div>
+      <div class="text-danger" *ngIf="orgCtrl.invalid && orgCtrl.touched">L'organisateur est obligatoire.</div>
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
@@ -45,9 +39,7 @@
              class="form-control" required
              pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
              #emailCtrl="ngModel">
-      <div class="text-danger" *ngIf="emailCtrl.invalid && emailCtrl.touched">
-        Email non valide.
-      </div>
+      <div class="text-danger" *ngIf="emailCtrl.invalid && emailCtrl.touched">Email non valide.</div>
     </div>
 
     <div class="col-sm-4 col-md-4 col-lg-4">
@@ -57,12 +49,20 @@
         <option value="">-- Choisir un genre --</option>
         <option *ngFor="let gen of genres" [value]="gen.idGenre">{{ gen.nomGenre }}</option>
       </select>
-      <div class="text-danger" *ngIf="genCtrl.invalid && genCtrl.touched">
-        Veuillez choisir un genre.
-      </div>
+      <div class="text-danger" *ngIf="genCtrl.invalid && genCtrl.touched">Veuillez choisir un genre.</div>
     </div>
 
-    <div class="mt-2">
+    <div class="col-sm-4 col-md-4 col-lg-4 mt-2">
+      <label class="mb-2">Image :</label>
+      <input type="file" (change)="onImageUpload($event)" name="logo" class="form-control">
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4 mt-2" *ngIf="imagePath">
+      <img [src]="imagePath" class="img-fluid rounded"
+           style="width: 300px; height: 200px; object-fit: cover;" />
+    </div>
+
+    <div class="mt-3">
       <button type="button" class="btn btn-success" (click)="addEvenement()" [disabled]="addForm.invalid">
         Ajouter
       </button>

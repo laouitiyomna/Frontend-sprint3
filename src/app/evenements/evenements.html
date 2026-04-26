@@ -4,23 +4,32 @@
       <table class="table table-striped">
         <tr>
           <th>Id</th>
+          <th>Image</th>
           <th>Nom</th>
           <th>Lieu</th>
           <th>Date</th>
           <th>Organisateur</th>
           <th>Genre</th>
           <th>Email</th>
+          
           <th *ngIf="authService.isAdmin()">Actions</th>
         </tr>
         <tbody>
           <tr *ngFor="let evt of evenements">
+
             <td>{{ evt.idEvenement }}</td>
+            <td>
+              <img *ngIf="evt.imageStr" [src]="evt.imageStr" style="height: 100px; width: 150px; object-fit: cover;"
+                class="rounded">
+              <span *ngIf="!evt.imageStr" class="text-muted">—</span>
+            </td>
             <td>{{ evt.nomEvenement }}</td>
             <td>{{ evt.lieu }}</td>
             <td>{{ evt.dateEvenement | date:'dd/MM/yyyy' }}</td>
             <td>{{ evt.organisateur }}</td>
             <td>{{ evt.genre?.nomGenre || 'PAS DE GENRE' }}</td>
             <td>{{ evt.email }}</td>
+            
             <td *ngIf="authService.isAdmin()">
               <button class="btn btn-danger btn-sm me-3" (click)="supprimerEvenement(evt)">Supprimer</button>
               <a class="btn btn-success btn-sm" [routerLink]="['/updateEvenement', evt.idEvenement]">Modifier</a>

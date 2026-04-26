@@ -13,7 +13,7 @@ import { UpdateGenre } from '../update-genre/update-genre';
 export class ListeGenres implements OnInit {
 
   genres!: Genre[];
-  updatedGen: Genre = { idGenre: 0, nomGenre: '' };
+  updatedGen: Genre = { idGenre: 0, nomGenre: '', descriptionGenre: '' };
   ajout: boolean = true;
 
   constructor(private evenementService: EvenementService) {}
@@ -34,7 +34,8 @@ export class ListeGenres implements OnInit {
     } else {
       this.evenementService.updateGenre(gen).subscribe(() => this.chargerGenres());
     }
-    this.updatedGen = { idGenre: 0, nomGenre: '' };
+    this.chargerGenres();
+    this.updatedGen = { idGenre: 0, nomGenre: '', descriptionGenre: '' };
     this.ajout = true;
   }
 

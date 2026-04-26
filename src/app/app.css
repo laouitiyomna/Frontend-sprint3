@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600&display=swap');
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #E8E6E0;
+  padding: 0.5rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: none !important;
+  min-height: 62px;
+}
+
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2C2C2A !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1D9E75;
+  flex-shrink: 0;
+}
+
+/* ── Nav links ───────────────────────────────────────────────── */
+.nav-link {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #5F5E5A !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  transition: all 0.15s ease !important;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-link:focus {
+  color: #2C2C2A !important;
+  background: #F1EFE8 !important;
+}
+
+.nav-link.dropdown-toggle::after {
+  opacity: 0.5;
+  vertical-align: middle;
+}
+
+/* ── Dropdown ────────────────────────────────────────────────── */
+.dropdown-menu {
+  border: 1px solid #E8E6E0 !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  min-width: 210px;
+  margin-top: 6px !important;
+}
+
+.dropdown-item {
+  font-size: 13px;
+  font-weight: 400;
+  color: #5F5E5A;
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 0.12s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: #F1EFE8 !important;
+  color: #2C2C2A !important;
+}
+
+.dropdown-divider {
+  border-color: #F1EFE8;
+  margin: 4px 0;
+}
+
+/* ── User dropdown (ms-auto) ─────────────────────────────────── */
+.navbar-nav.ms-auto .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 6px !important;
+  border-radius: 999px !important;
+  border: 1px solid #E8E6E0;
+  background: #ffffff;
+  color: #2C2C2A !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+.navbar-nav.ms-auto .nav-link:hover {
+  background: #F8F7F4 !important;
+  border-color: #D3D1C7;
+}
+
+.navbar-nav.ms-auto .dropdown-item:last-child {
+  color: #D85A30;
+}
+
+.navbar-nav.ms-auto .dropdown-item:last-child:hover {
+  background: #FAECE7 !important;
+  color: #D85A30 !important;
+}
+
+/* ── Toggler ─────────────────────────────────────────────────── */
+.navbar-toggler {
+  border: 1px solid #E8E6E0;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}

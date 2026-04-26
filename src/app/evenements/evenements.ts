@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Auth } from '../services/auth';
 import { EvenementService } from '../services/evenement';
 import { Evenement } from '../model/evenement.model';
+import { Image } from '../model/image.model';
 
 @Component({
   selector: 'app-evenements',
@@ -23,11 +24,15 @@ export class Evenements implements OnInit {
   }
 
   chargerEvenements() {
-    this.evenementService.listeEvenements().subscribe((evts: Evenement[]) => {
-      this.evenements = evts;
+  this.evenementService.listeEvenements().subscribe((evts: Evenement[]) => {
+    this.evenements = evts;
+    this.evenements.forEach(evt => {
+      if (evt.images && evt.images.length > 0) {
+        evt.imageStr = 'data:' + evt.images[0].type + ';base64,' + evt.images[0].image;
+      }
     });
-  }
-
+  });
+}
   supprimerEvenement(evt: Evenement) {
     if (confirm("Etes-vous sûr ?")) {
       this.evenementService.supprimerEvenement(evt.idEvenement).subscribe(() => {
